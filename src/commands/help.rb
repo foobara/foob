@@ -3,6 +3,8 @@ module Foobara
     class Foob < ShCliConnector
       module Commands
         class Help < ShCliConnector::Commands::Help
+          BASIC_GLOBAL_OPTIONS = /--(help|verbose|version)\b/
+
           def command_class
             return @command_class if defined?(@command_class)
 
@@ -20,6 +22,17 @@ module Foobara
 
           def known_actions
             [*super, "generate", "version", "console"]
+          end
+
+          def print_global_options
+            if request.globalish_options[:verbose]
+              super
+            else
+              output.puts
+              output.puts "Global Options:"
+              output.puts
+              output.puts request.globalish_parser.parser.summarize.grep(BASIC_GLOBAL_OPTIONS)
+            end
           end
         end
       end

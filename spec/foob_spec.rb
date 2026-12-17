@@ -183,4 +183,29 @@ RSpec.describe Foobara::CommandConnectors::Foob do
       end
     end
   end
+
+  context "when asking for help without --verbose" do
+    let(:argv) { ["help"] }
+
+    it "shows only the basic global options" do
+      expect(response.body).to include("--help", "--verbose", "--version")
+      expect(response.body).to_not include("--entity-depth", "--stdin", "--list")
+    end
+  end
+
+  context "when asking for help with --verbose after the action" do
+    let(:argv) { ["help", "--verbose"] }
+
+    it "shows all global options" do
+      expect(response.body).to include("--entity-depth", "--stdin", "--list")
+    end
+  end
+
+  context "when asking for help with --verbose before the action" do
+    let(:argv) { ["--verbose", "help"] }
+
+    it "shows all global options" do
+      expect(response.body).to include("--entity-depth", "--stdin", "--list")
+    end
+  end
 end
