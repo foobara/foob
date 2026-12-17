@@ -22,6 +22,8 @@ require "foobara/typescript_react_command_form_generator"
 module Foobara
   module CommandConnectors
     class Foob < ShCliConnector
+      SUPPORTED_ACTIONS = ["help", "generate", "version", "console"].freeze
+
       def generator_key_to_command_class(key)
         all_known_generator_classes.find do |generator_class|
           generator_key_or_keys = generator_class.generator_key
