@@ -3,7 +3,7 @@ module Foobara
     class Foob < ShCliConnector
       class ActionParser < ShCliConnector::ActionParser
         def supported_actions
-          [*super, "generate", "console", "version"]
+          SUPPORTED_ACTIONS
         end
 
         def normalize_action(action)

@@ -183,4 +183,31 @@ RSpec.describe Foobara::CommandConnectors::Foob do
       end
     end
   end
+
+  context "when using an unsupported action" do
+    let(:argv) { ["not-an-action"] }
+
+    it "gives an unknown action error" do
+      expect(response.status).to_not be(0)
+      expect(response.body).to include("Unknown action")
+      expect(response.body).to include("Available actions: help, generate, version, console")
+    end
+  end
+
+  context "when asking for help on an action" do
+    let(:argv) { ["help", "generate"] }
+
+    it "shows usage for generate" do
+      expect(response.status).to be(0)
+      expect(response.body).to include("Usage: foob generate")
+    end
+  end
+
+  context "when asking for help on version" do
+    let(:argv) { ["help", "version"] }
+
+    it "shows usage for version" do
+      expect(response.body).to include("Usage: foob version")
+    end
+  end
 end
