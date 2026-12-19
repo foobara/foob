@@ -21,6 +21,9 @@ module Foobara
           def known_actions
             [*super, "generate", "version", "console"]
           end
+
+          def print_available_commands
+          end
         end
       end
     end
