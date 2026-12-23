@@ -19,7 +19,18 @@ module Foobara
           end
 
           def known_actions
-            [*super, "generate", "version", "console"]
+            SUPPORTED_ACTIONS
+          end
+
+          def print_usage_for_argument
+            case argument
+            when "generate"
+              output.puts "Usage: #{program_name} generate GENERATOR_KEY [GENERATOR_OPTIONS]"
+            when "version", "console"
+              output.puts "Usage: #{program_name} #{argument}"
+            else
+              super
+            end
           end
 
           def print_available_commands
